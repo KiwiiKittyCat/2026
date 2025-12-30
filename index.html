@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 Generator 🎆</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #E94560 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --gold: #FFD700;
+            --neon-blue: #00F3FF;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            /* Confetti background effect */
+            background-image: 
+                radial-gradient(#FFD700 2px, transparent 2.5px),
+                radial-gradient(#00F3FF 2px, transparent 2.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 0 25px rgba(233, 69, 96, 0.6);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid var(--gold);
+            position: relative;
+        }
+
+        h1 {
+            color: #E94560;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #FFD700;
+        }
+
+        p.subtitle {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .slot-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .slot-box {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .slot-box.locked {
+            border-color: var(--gold);
+            background-color: #FFFDF0;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #16213E;
+            font-size: 1rem;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--neon-blue);
+        }
+
+        .lock-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.2s;
+            opacity: 0.5;
+        }
+
+        .lock-btn:hover { opacity: 1; transform: scale(1.1); }
+        .slot-box.locked .lock-btn { opacity: 1; }
+
+        .display-text {
+            background: #F0F0F0;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #333;
+            min-height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        button.action-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .random-btn {
+            background-color: var(--neon-blue);
+            color: #000;
+        }
+        .random-btn:hover { background-color: #00dbe7; transform: translateY(-2px); }
+        .random-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        .gen-btn {
+            background-color: #E94560;
+            color: white;
+            flex-grow: 1;
+        }
+        .gen-btn:hover { background-color: #d63d56; transform: translateY(-2px); }
+        .gen-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        .result-box {
+            background: #FAFAFA;
+            border: 2px dashed #E94560;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background-color: var(--gold);
+            color: #333;
+            padding: 12px;
+            border: none;
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .copy-btn:hover { background-color: #e5c100; }
+
+        /* Sparkling Animation */
+        @keyframes sparkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+        .deco {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: sparkle 2s infinite ease-in-out;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="deco" style="top: 10px; left: 15px; animation-delay: 0s;">🎇</div>
+        <div class="deco" style="top: 20px; right: 20px; animation-delay: 0.5s;">🥂</div>
+        <div class="deco" style="bottom: 15px; left: 25px; animation-delay: 1s;">🎉</div>
+        <div class="deco" style="bottom: 20px; right: 15px; animation-delay: 1.5s;">🎆</div>
+
+        <h1>Happy New Year 2026 🥂</h1>
+        <p class="subtitle">Bright & Glamorous Theme Generator</p>
+
+        <div class="slot-container">
+            <div class="slot-box" id="box1">
+                <div class="card-header">
+                    <span class="label">💃 1. Theme (1-100)</span>
+                    <div class="input-group">
+                        <input type="number" id="n1" min="1" max="100" placeholder="#" oninput="updateText(1)">
+                        <button class="lock-btn" onclick="toggleLock(1)" id="lock1">🔓</button>
+                    </div>
+                </div>
+                <div class="display-text" id="txt1">...</div>
+            </div>
+
+            <div class="slot-box" id="box2">
+                <div class="card-header">
+                    <span class="label">🏙️ 2. Location (1-100)</span>
+                    <div class="input-group">
+                        <input type="number" id="n2" min="1" max="100" placeholder="#" oninput="updateText(2)">
+                        <button class="lock-btn" onclick="toggleLock(2)" id="lock2">🔓</button>
+                    </div>
+                </div>
+                <div class="display-text" id="txt2">...</div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="action-btn random-btn" onclick="randomize()">🎲 สุ่มปีใหม่</button>
+            <button class="action-btn gen-btn" onclick="generate()">✨ สร้าง Prompt</button>
+        </div>
+
+        <div class="result-box" id="output">
+            (กดปุ่มเพื่อเริ่มสร้างความปัง...)
+        </div>
+
+        <button class="copy-btn" onclick="copyText()">📋 Copy Prompt</button>
+    </div>
+
+    <script>
+        // --- Data Arrays ---
+        const themes = [
+            "Firework-Pattern Couture Empress", "Neon Confetti Street Queen", "Crystal Champagne Toast Muse", "Golden Ribbon Glam Diva", "Pastel Sparkler Princess", "Holographic Sequin Party Icon", "Glitter Snowfall Angel", "Disco Ball Reflection Siren", "Starburst Cape Supermodel", "Aurora Gradient Gown Dreamer",
+            "Rose-Gold Clock Countdown Lady", "Midnight Blue + Gold Zodiac Queen", "Emerald Firework Mermaid Dress", "Candy Pop Color-Block Fashionista", "Butterfly Confetti Fairy", "Prism Glass Shard Couture", "Metallic Origami Dress Artist", "Rainbow Tinsel Runway Star", "Silver Moonlight Toast Goddess", "Cherry-Red Celebration Power Suit",
+            "Sunburst Halo Headpiece Beauty", "Luxury Pearl Confetti Socialite", "Futuristic LED Dress Club Heroine", "Balloon Bouquet Elegance", "Ribbon-Wrapped Gift Box Look", "“2026” Number Crown Icon", "Glitter Tear Makeup Editorial", "Champagne Bubble Beauty Concept", "Starry Night Velvet Queen", "Frosted Sparkle Winter Glam",
+            "Floral Firework Kimono Fusion", "Tropical New Year Resort Chic", "Mirror Mask Masquerade Star", "Lantern Glow Festival Girl", "Golden Feather Showgirl", "Red Carpet Countdown Celebrity", "Cyber Pop Arcade New Year Girl", "Cotton Candy Dream Party", "Ocean Fireworks Siren", "Diamond Dust Glam Portrait",
+            "Confetti Cannon Action Shot", "Sparkling “Lucky Charm” Streetwear", "Retro 90s Glitter Pop Star", "70s Disco New Year Muse", "80s Neon Aerobics Party Girl", "Elegant Black + Gold Minimalist", "White Suit + Silver Sparkle CEO", "Velvet Bow Princess Aesthetic", "Crystal Tiara Modern Royal", "Champagne Satin Slip Dress Muse",
+            "Firework Floral Embroidery Couture", "Star-Print Cape + Boots Look", "Glitter Fringe Dance Moment", "Rainbow Feather Boa Party Queen", "Metallic Pleated Skirt Celebration", "Sequined Blazer + Short Dress Icon", "Pearl Veil + Sparkle Eyes Editorial", "Golden Hour New Year Picnic Chic", "Confetti Hair Glitter Roots Trend", "Gradient Hair Color New Year Pop",
+            "“Lucky Red” Modern Cheongsam Glam", "Minimal White Gown + Gold Accents", "Sapphire Jewel-Tone Evening Dress", "Champagne Tower Hostess Style", "Sparkler Writing “2026” Pose", "New Year Resolution Journal Aesthetic", "Luxury Hotel Lobby Glam Shot", "Rooftop Party Windy Hair Moment", "City Light Bokeh Glam Close-Up", "Firework Reflection Sunglasses Shot",
+            "Crystal Heels Focus Editorial", "Glitter Gloves + Statement Rings Look", "Bow-Tie Couture Feminine Tux", "Lace + Sequin Romantic Celebration", "Sporty Glam “New Year Runner”", "Pop Art Comic-Style Celebration", "High-Fashion Metallic Bodysuit", "Floating Confetti Slow-Motion Pose", "Sparkle Cape Twirl Movement Shot", "“Midnight Kiss” Romantic Glam",
+            "Silver Star Stickers Freckle Makeup", "Gold Leaf Makeup Editorial", "Pastel Neon Gradient Backdrop Glam", "Champagne Spray Action Editorial", "Balloon Drop Surprise Reaction", "Party Hat Haute Couture Twist", "Firework Earrings Statement Look", "Crystal Choker + Wet Shine Makeup", "Starry Glitter Liner Cat-Eye Look", "Candy Glitter Lip Gloss Beauty",
+            "Luxe Fur Stole Winter Party", "Tropical Sparkle Bikini Cover-Up Glam", "Moon + Stars Celestial Priestess", "Lucky Clover Green Glam", "Pink + Gold Barbiecore New Year", "Ice Blue Snow Queen Celebration", "Sunset Sparkle Beach Countdown", "“New Year DJ” Booth Glam", "“2026 Calendar” Fashion Editorial", "Confetti Rain Street Photography Chic"
+        ];
+
+        const locations = [
+            "Rooftop bar with city skyline", "Luxury hotel lobby with giant chandelier", "Neon-lit night market street", "Private yacht deck at midnight", "Beach countdown bonfire spot", "Modern glass penthouse balcony", "Riverfront promenade with lights", "High-end rooftop pool club", "Downtown crosswalk with confetti", "Fireworks viewing hilltop lookout",
+            "Futuristic LED tunnel walkway", "Giant “2026” light installation plaza", "Carnival fairground with ferris wheel", "Theme park main street at night", "Botanical garden with lanterns", "Snowy pine forest clearing with sparklers", "Ice rink with fairy lights", "Luxury dessert café with pastel décor", "Champagne lounge with velvet sofas", "Art gallery with bright abstract walls",
+            "Studio cyclorama in rainbow gradient", "Mirror room / infinity reflections space", "Disco dance floor with mirror ball", "High-fashion runway backstage corridor", "Outdoor terrace with string lights", "City bridge with bokeh traffic lights", "Waterfront pier with fireworks reflection", "Observatory rooftop under stars", "Modern museum steps with spotlights", "Colorful alley street art wall",
+            "Vintage theater entrance marquee", "Grand staircase with golden railing", "Indoor atrium garden with skylight", "Luxury elevator with mirrored walls", "Boutique shopping arcade lights", "Nighttime flower market stalls", "Desert festival camp with neon signs", "Tropical resort palm-lined path", "Infinity pool edge overlooking city", "Mountain lodge balcony with lights",
+            "Cozy cabin porch with sparklers", "Floating lantern lake shoreline", "City square with giant screen countdown", "Firework barge viewpoint riverside", "Sports stadium celebration lights", "Concert stage side with LED panels", "DJ booth in a bright club", "Arcade with colorful machines", "Retro diner with neon signage", "Candy store with pastel shelves",
+            "Record store with bold posters", "Cinema lobby with glowing signs", "Train platform with cinematic lights", "Airport window lounge (night runway lights)", "High-speed rail station concourse", "Spiral parking rooftop with city view", "Botanical greenhouse with humidity glow", "Sunlit rooftop garden (golden hour)", "Modern villa courtyard with pool", "Minimal white studio with gold props",
+            "Black marble hallway with reflections", "Crystal chandelier ballroom", "Red carpet event entrance", "Luxury limousine doorway moment", "Hotel suite window with skyline", "Balcony with floating balloon bunches", "Beach boardwalk with neon kiosks", "Marina docks with light trails", "Lighthouse viewpoint at dusk", "Colorful festival street parade route",
+            "Lantern-lit temple courtyard (respectful, elegant)", "Riverside café terrace with fairy lights", "Skywalk glass floor viewpoint", "Observation wheel cabin with city lights", "Modern library with warm lamps", "Bookstore aisle with bright covers", "Flower archway in outdoor plaza", "Giant confetti cannon stage zone", "Minimal marble museum gallery", "Sculpture garden with spotlights",
+            "Outdoor rooftop cinema screen area", "Luxury spa corridor with soft glow", "Sunlit atrium café with glass ceiling", "Floating barge party deck", "Cliffside viewpoint with ocean fireworks", "City tunnel with light streaks", "Street corner with holiday decorations", "Christmas-to-New-Year transition market street", "Glitter backdrop photo booth corner", "Modern loft with huge windows",
+            "Rooftop helipad (cinematic, safe setup)", "Palm-tree boulevard with lights", "Tropical waterfall viewpoint (daylight spark theme)", "Rainbow umbrella street installation", "Fountain plaza with colored lights", "Bridge underpass with LED strips", "Waterfront hotel terrace with fireworks view", "Luxury rooftop garden pergola", "Seaside cliff restaurant terrace", "City skyline viewpoint from a cable car"
+        ];
+
+        // --- Logic ---
+        let locked = [false, false];
+
+        function toggleLock(index) {
+            locked[index - 1] = !locked[index - 1];
+            const btn = document.getElementById(`lock${index}`);
+            const box = document.getElementById(`box${index}`);
+            
+            if (locked[index - 1]) {
+                btn.innerText = "🔒";
+                box.classList.add("locked");
+            } else {
+                btn.innerText = "🔓";
+                box.classList.remove("locked");
+            }
+        }
+
+        function updateText(index) {
+            const inputVal = document.getElementById(`n${index}`).value;
+            const display = document.getElementById(`txt${index}`);
+            const num = parseInt(inputVal);
+
+            let arr = (index === 1) ? themes : locations;
+
+            if (num >= 1 && num <= 100) {
+                display.innerText = arr[num - 1];
+            } else {
+                display.innerText = "...";
+            }
+        }
+
+        function randomize() {
+            for (let i = 1; i <= 2; i++) {
+                if (!locked[i - 1]) {
+                    const randomNum = Math.floor(Math.random() * 100) + 1;
+                    document.getElementById(`n${i}`).value = randomNum;
+                    updateText(i);
+                }
+            }
+        }
+
+        // Listen for manual input
+        [1, 2].forEach(i => {
+            document.getElementById(`n${i}`).addEventListener('input', () => updateText(i));
+        });
+
+        function generate() {
+            const n1 = parseInt(document.getElementById('n1').value);
+            const n2 = parseInt(document.getElementById('n2').value);
+
+            if (!n1 || !n2 || n1 < 1 || n1 > 100 || n2 < 1 || n2 > 100) {
+                alert("กรุณาใส่เลข 1-100 ให้ครบทั้งสองช่องนะคะ 🎆");
+                return;
+            }
+
+            const theme = themes[n1 - 1];
+            const location = locations[n2 - 1];
+
+            const txt = `as ${theme} in ${location}`;
+            document.getElementById('output').innerText = txt;
+        }
+
+        function copyText() {
+            const text = document.getElementById('output').innerText;
+            if (text.includes("กดปุ่ม")) {
+                alert("กดสร้าง Prompt ก่อนน้า ✨");
+                return;
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                alert("คัดลอกเรียบร้อย! สวัสดีปีใหม่ 2026 ค่า 🥂✨");
+            });
+        }
+    </script>
+</body>
+</html>
